@@ -1,0 +1,15 @@
+RUMAH LAM — VERSI OFFLINE
+=========================
+
+Cara pakai:
+1. Copy seluruh folder ini ke laptop (flashdisk, email, atau kirim file zip).
+2. Buka index.html dengan double-click. Tidak perlu internet, tidak perlu server,
+   tidak perlu Python. Halaman referensi: buka referensi.html.
+3. Semua data, gaya, dan font Arab sudah ditanam di dalam file HTML.
+
+Catatan:
+- Dua file HTML bisa dipindah sendiri-sendiri; tautan antar keduanya tetap jalan
+  asalkan keduanya berada dalam satu folder yang sama.
+- Font memakai lisensi SIL Open Font License; salinannya ada di LISENSI-FONT.txt.
+- Ini salinan beku. bila dataset diperbarui, jalankan: node viewer/build-offline.js
+  lalu copy ulang dua file HTML yang dihasilkan.
