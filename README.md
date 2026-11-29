@@ -12,6 +12,18 @@ Tidak perlu internet, tidak perlu Python, tidak perlu server. Kedua file HTML su
 memuat semua data, CSS, JavaScript, dan font Arab di dalamnya. Satu-satunya tautan
 adalah `index.html ↔ referensi.html`, jadi simpan keduanya dalam satu folder.
 
+## Tombol Bahasa
+
+Di toolbar ada tombol **ID / EN / ع** yang bisa dinyalakan atau dimatikan satu per satu:
+
+- **ID** — terjemahan Indonesia di kartu dan panel detail
+- **EN** — terjemahan Inggris
+- **ع** — teks Arab
+
+Semuanya menyala saat pertama dibuka. Pilihan tersimpan di browser. Kalau browser
+melarang penyimpanan untuk `file://`, pakai parameter URL, misalnya
+`index.html?lang=ind,eng` (hanya Indonesia + Inggris) atau `?lang=none`.
+
 ## Isi
 
 | Berkas | Keterangan |
