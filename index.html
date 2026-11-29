@@ -142041,6 +142041,69 @@ window.STICKER_DATA = {
 
 </script>
   <script>
+/* Tampilan Arab: tatweel penghubung di dalam pill.
+   Data JSON tidak diubah; ini hanya bentuk yang dikirim ke layar. */
+(function () {
+  "use strict";
+
+  var TATWEEL = "\u0640";
+  var ZWJ = "\u200D";
+  var HARAKAT = "\u064B-\u065F\u0670\u06D6-\u06ED";
+  var RE_HARAKAT = new RegExp("[" + HARAKAT + "]");
+  // Huruf yang tidak menyambung ke kiri (alif, hamzah lepas, dal, dhal, ra', zai, waw, dll).
+  var TIDAK_NYAMBUNG = "\u0627\u0623\u0625\u0622\u0671\u067F\u062F\u0630\u0631\u0632\u0648\u0624\u0629\u0621\u0649";
+  // Hamzah murni tidak bisa disambung dari kanan.
+  var TIDAK_DISAMBUNG = "\u0621";
+
+  function harakat(c) { return RE_HARAKAT.test(c); }
+
+  function pecah(teks) {
+    var hasil = [];
+    for (var i = 0; i < teks.length;) {
+      var c = teks.charAt(i);
+      if (c === TATWEEL) {
+        hasil.push({ dasar: TATWEEL, teks: c });
+        i++;
+      } else if (harakat(c)) {
+        if (hasil.length) hasil[hasil.length - 1].teks += c;
+        else hasil.push({ dasar: "", teks: c });
+        i++;
+      } else {
+        var g = c;
+        i++;
+        while (i < teks.length && harakat(teks.charAt(i))) {
+          g += teks.charAt(i);
+          i++;
+        }
+        hasil.push({ dasar: c, teks: g });
+      }
+    }
+    return hasil;
+  }
+
+  function harusBersambung(a, b) {
+    return a.dasar && b.dasar &&
+      a.dasar !== TATWEEL && b.dasar !== TATWEEL &&
+      TIDAK_NYAMBUNG.indexOf(a.dasar) === -1 &&
+      TIDAK_DISAMBUNG.indexOf(b.dasar) === -1;
+  }
+
+  function tampilPill(teks) {
+    var s = String(teks || "").split(ZWJ).join(TATWEEL);
+    var bagian = pecah(s);
+    var out = "";
+    for (var i = 0; i < bagian.length; i++) {
+      if (i && harusBersambung(bagian[i - 1], bagian[i])) out += TATWEEL;
+      out += bagian[i].teks;
+    }
+    return out;
+  }
+
+  window.RumahLamArab = { tampilPill: tampilPill };
+})();
+
+</script>
+  <script>
 /* Viewer Peta Kata — referensi rendering untuk SPESIFIKASI-STIKER-TUNGGAL.md v2.4 */
 (function () {
   "use strict";
@@ -142049,6 +142112,11 @@ window.STICKER_DATA = {
   var BAHASA = window.RumahLamBahasa || {
     init: function () {}, aktif: function () { return true; }
   };
+  var ARAH = window.RumahLamArab || null;
+  function teksToken(t, tipe) {
+    var isi = t.text || "";
+    return tipe === "pill" && ARAH ? ARAH.tampilPill(isi) : isi;
+  }
   if (!PAYLOAD || !PAYLOAD.datasets || !PAYLOAD.datasets.length) {
     document.getElementById("canvas").textContent = "Data tidak ditemukan. Jalankan: node viewer/build-data.js";
     return;
@@ -142322,7 +142390,7 @@ window.STICKER_DATA = {
       } else {
         span.style.setProperty("--token-color", colorOf(t.color || s.color, HEX, "#000000"));
       }
-      span.textContent = t.text || "";
+      span.textContent = teksToken(t, type);
       ar.appendChild(span);
     });
     card.appendChild(ar);
@@ -142459,7 +142527,9 @@ window.STICKER_DATA = {
 
     var pieces = tokens(s).filter(function (t) { return t.type === "pill"; });
     if (pieces.length) {
-      addRow(panel, "Kepingan", pieces.map(function (t) { return t.text; }).join("  ·  "));
+      addRow(panel, "Kepingan", pieces.map(function (t) {
+        return teksToken(t, "pill");
+      }).join("  ·  "));
     }
 
     if (state.mode === "guru") addRow(panel, "I’rab", s.irab || "—");

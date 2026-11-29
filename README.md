@@ -38,5 +38,6 @@ melarang penyimpanan untuk `file://`, pakai parameter URL, misalnya
 - Ini **salinan beku** dari dataset proyek. Bila dataset sumber berubah, jalankan
   `node viewer/build-offline.js` di proyek utama, lalu commit ulang dua file HTML itu.
 - Font disematkan sebagai data URI supaya aman dibuka lewat `file://` di Chrome.
+- Tatweel (`ـ`) di dalam pill hanya penghubung tampilan; data JSON sumber tidak diubah.
 - Teks Arab mengikuti Tanzil Uthmani; pola yang masih diperdebatkan ditandai
   **untuk diskusi**, bukan diputuskan sepihak.

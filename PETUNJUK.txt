@@ -13,5 +13,6 @@ Catatan:
 - Dua file HTML bisa dipindah sendiri-sendiri; tautan antar keduanya tetap jalan
   asalkan keduanya berada dalam satu folder yang sama.
 - Font memakai lisensi SIL Open Font License; salinannya ada di LISENSI-FONT.txt.
+- Tatweel (ـ) di dalam pill hanya penghubung tampilan; data JSON sumber tidak diubah.
 - Ini salinan beku. bila dataset diperbarui, jalankan: node viewer/build-offline.js
   lalu copy ulang dua file HTML yang dihasilkan.
